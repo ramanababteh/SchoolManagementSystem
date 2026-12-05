@@ -7,8 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Context\" />
-    <Folder Include="Configurations\" />
     <Folder Include="Seed\" />
     <Folder Include="Repositories\" />
   </ItemGroup>
