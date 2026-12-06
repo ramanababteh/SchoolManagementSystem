@@ -6,6 +6,8 @@ namespace Core.Models
     {
         public int Id { get; set; }
 
+        public int EmployeeId { get; set; }
+
         public string UserName { get; set; } = string.Empty;
 
         public string Email { get; set; } = string.Empty;
@@ -17,6 +19,6 @@ namespace Core.Models
         public bool IsActive { get; set; }
 
         // Navigation Property
-        public Employee? Employee { get; set; }
+        public Employee Employee { get; set; } = null!;
     }
 }

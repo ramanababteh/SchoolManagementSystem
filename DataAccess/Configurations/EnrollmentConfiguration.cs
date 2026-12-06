@@ -11,6 +11,8 @@ namespace DataAccess.Configurations
             builder.ToTable("Enrollments", t =>
             {
                 t.HasCheckConstraint("CK_Enrollments_FinalAverage", "[FinalAverage] IS NULL OR ([FinalAverage] >= 0 AND [FinalAverage] <= 100)");
+
+                t.HasCheckConstraint("CK_Enrollments_Approval", "([ApprovedByEmployeeId] IS NULL AND [ApprovedAt] IS NULL) OR " + "([ApprovedByEmployeeId] IS NOT NULL AND [ApprovedAt] IS NOT NULL)");
             });
 
             builder.HasKey(e => e.Id);
@@ -20,8 +22,6 @@ namespace DataAccess.Configurations
             builder.Property(e => e.Status).IsRequired();
 
             builder.Property(e => e.FinalAverage).HasPrecision(5, 2);
-
-            builder.Property(e => e.IsApproved).IsRequired();
 
             builder.Property(e => e.ApprovedAt).IsRequired(false);
 

@@ -202,17 +202,10 @@ namespace DataAccess.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<int?>("UserId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
                     b.HasIndex("NationalId")
                         .IsUnique();
-
-                    b.HasIndex("UserId")
-                        .IsUnique()
-                        .HasFilter("[UserId] IS NOT NULL");
 
                     b.ToTable("Employees", (string)null);
                 });
@@ -238,9 +231,6 @@ namespace DataAccess.Migrations
                         .HasPrecision(5, 2)
                         .HasColumnType("decimal(5,2)");
 
-                    b.Property<bool>("IsApproved")
-                        .HasColumnType("bit");
-
                     b.Property<int?>("ResultStatus")
                         .HasColumnType("int");
 
@@ -264,6 +254,8 @@ namespace DataAccess.Migrations
 
                     b.ToTable("Enrollments", null, t =>
                         {
+                            t.HasCheckConstraint("CK_Enrollments_Approval", "([ApprovedByEmployeeId] IS NULL AND [ApprovedAt] IS NULL) OR ([ApprovedByEmployeeId] IS NOT NULL AND [ApprovedAt] IS NOT NULL)");
+
                             t.HasCheckConstraint("CK_Enrollments_FinalAverage", "[FinalAverage] IS NULL OR ([FinalAverage] >= 0 AND [FinalAverage] <= 100)");
                         });
                 });
@@ -587,6 +579,9 @@ namespace DataAccess.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
+                    b.Property<int>("EmployeeId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
@@ -606,6 +601,9 @@ namespace DataAccess.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("EmployeeId")
                         .IsUnique();
 
                     b.HasIndex("UserName")
@@ -677,16 +675,6 @@ namespace DataAccess.Migrations
                     b.Navigation("Semester");
 
                     b.Navigation("Subject");
-                });
-
-            modelBuilder.Entity("Core.Models.Employee", b =>
-                {
-                    b.HasOne("Core.Models.User", "User")
-                        .WithOne("Employee")
-                        .HasForeignKey("Core.Models.Employee", "UserId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Core.Models.Enrollment", b =>
@@ -805,6 +793,17 @@ namespace DataAccess.Migrations
                     b.Navigation("Guardian");
                 });
 
+            modelBuilder.Entity("Core.Models.User", b =>
+                {
+                    b.HasOne("Core.Models.Employee", "Employee")
+                        .WithOne("User")
+                        .HasForeignKey("Core.Models.User", "EmployeeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Employee");
+                });
+
             modelBuilder.Entity("Core.Models.AcademicYear", b =>
                 {
                     b.Navigation("Sections");
@@ -833,6 +832,8 @@ namespace DataAccess.Migrations
                     b.Navigation("ReceivedPayments");
 
                     b.Navigation("RecordedAttendances");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Core.Models.Enrollment", b =>
@@ -874,11 +875,6 @@ namespace DataAccess.Migrations
             modelBuilder.Entity("Core.Models.Subject", b =>
                 {
                     b.Navigation("ClassSubjects");
-                });
-
-            modelBuilder.Entity("Core.Models.User", b =>
-                {
-                    b.Navigation("Employee");
                 });
 #pragma warning restore 612, 618
         }

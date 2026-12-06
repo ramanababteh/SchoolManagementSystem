@@ -1,0 +1,11 @@
+﻿namespace Core.DTOs.ClassSubjects
+{
+    public class ClassSubjectDto
+    {
+        public int Id { get; set; }
+        public int SubjectId { get; set; }
+        public int SectionId { get; set; }
+        public int SemesterId { get; set; }
+        public int EmployeeId { get; set; }
+    }
+}

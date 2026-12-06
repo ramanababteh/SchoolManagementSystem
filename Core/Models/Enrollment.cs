@@ -18,8 +18,6 @@ namespace Core.Models
 
         public ResultStatus? ResultStatus { get; set; }
 
-        public bool IsApproved { get; set; }
-
         public int? ApprovedByEmployeeId { get; set; }
 
         public DateTime? ApprovedAt { get; set; }

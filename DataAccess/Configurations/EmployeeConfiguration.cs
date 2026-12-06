@@ -31,10 +31,6 @@ namespace DataAccess.Configurations
             builder.Property(e => e.IsActive).IsRequired();
 
             builder.HasIndex(e => e.NationalId).IsUnique();
-
-            builder.HasOne(e => e.User).WithOne(u => u.Employee).HasForeignKey<Employee>(e => e.UserId).OnDelete(DeleteBehavior.Restrict);
-
-            builder.HasIndex(e => e.UserId).IsUnique().HasFilter("[UserId] IS NOT NULL");
         }
     }
 }
