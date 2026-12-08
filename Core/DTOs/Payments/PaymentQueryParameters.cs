@@ -1,5 +1,4 @@
-﻿using Core.Common;
-using Core.Enums;
+﻿using Core.Common.Pagination;
 
 namespace Core.DTOs.Payments
 {

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Core.Common
+namespace Core.Common.Pagination
 {
     public class PaginationParameters
     {

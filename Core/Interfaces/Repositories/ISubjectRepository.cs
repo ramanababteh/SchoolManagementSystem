@@ -1,4 +1,4 @@
-﻿using Core.Common;
+﻿using Core.Common.Pagination;
 using Core.Models;
 
 namespace Core.Interfaces.Repositories

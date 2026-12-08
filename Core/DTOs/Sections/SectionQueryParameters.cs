@@ -1,4 +1,4 @@
-﻿using Core.Common;
+﻿using Core.Common.Pagination;
 
 namespace Core.DTOs.Sections
 {

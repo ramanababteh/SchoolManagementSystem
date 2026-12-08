@@ -1,4 +1,4 @@
-﻿using Core.Common;
+﻿using Core.Common.Pagination;
 using Core.Enums;
 
 namespace Core.DTOs.Installments

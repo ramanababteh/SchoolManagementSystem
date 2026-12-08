@@ -1,4 +1,4 @@
-﻿namespace Core.Common
+﻿namespace Core.Common.Pagination
 {
     public class PagedResult<T>
     {

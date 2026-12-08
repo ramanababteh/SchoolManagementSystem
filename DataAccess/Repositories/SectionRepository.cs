@@ -1,4 +1,4 @@
-﻿using Core.Common;
+﻿using Core.Common.Pagination;
 using Core.DTOs.Sections;
 using Core.Interfaces.Repositories;
 using Core.Models;
