@@ -1,4 +1,6 @@
-﻿using DataAccess.Context;
+﻿using Core.Interfaces.Repositories;
+using DataAccess.Context;
+using DataAccess.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -7,14 +9,11 @@ namespace DataAccess
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddDataAccess(
-            this IServiceCollection services,
-            IConfiguration configuration)
+        public static IServiceCollection AddDataAccess(this IServiceCollection services, IConfiguration configuration)
         {
-            services.AddDbContext<SchoolDbContext>(options =>
-                options.UseSqlServer(
-                    configuration.GetConnectionString("DefaultConnection")
-                ));
+            services.AddDbContext<SchoolDbContext>(options => options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             return services;
         }

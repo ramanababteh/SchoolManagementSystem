@@ -1,0 +1,15 @@
+﻿using Core.Common;
+using Core.DTOs.Attendance;
+using Core.Models;
+
+namespace Core.Interfaces.Repositories
+{
+    public interface IAttendanceRepository
+    {
+        void Add(Attendance attendance);
+
+        Task<Attendance?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
+
+        Task<PagedResult<Attendance>> GetPagedAsync(AttendanceQueryParameters parameters, CancellationToken cancellationToken = default);
+    }
+}
