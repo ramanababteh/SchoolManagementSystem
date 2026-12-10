@@ -10,6 +10,8 @@ namespace Core.Interfaces.Repositories
 
         Task<Installment?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
 
+        Task<bool> ExistsAsync(int enrollmentId, int installmentNumber, CancellationToken cancellationToken = default);
+
         Task<bool> HasPaymentsAsync(int installmentId, CancellationToken cancellationToken = default);
 
         void Delete(Installment installment);

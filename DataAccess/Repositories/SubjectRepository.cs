@@ -66,10 +66,10 @@ namespace DataAccess.Repositories
                 .ToListAsync(cancellationToken);
 
             return PagedResult<Subject>.Create(
-                subjects, 
+                subjects,
+                totalCount,
                 parameters.PageNumber, 
-                parameters.PageSize, 
-                totalCount);
+                parameters.PageSize);
         }
     }
 }

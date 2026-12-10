@@ -26,6 +26,11 @@ namespace DataAccess.Repositories
             return await _context.Payments.FindAsync(new object?[] { id }, cancellationToken);
         }
 
+        public async Task<decimal> GetTotalPaidAsync(int installmentId, CancellationToken cancellationToken = default)
+        {
+            return await _context.Payments.Where(p => p.InstallmentId == installmentId).SumAsync(p => p.Amount, cancellationToken);
+        }
+
         public async Task<PagedResult<Payment>> GetPagedAsync(PaymentQueryParameters parameters, CancellationToken cancellationToken = default)
         {
             IQueryable<Payment> query = _context.Payments.AsNoTracking();
@@ -57,10 +62,10 @@ namespace DataAccess.Repositories
                 .ToListAsync(cancellationToken);
 
             return PagedResult<Payment>.Create(
-                payments, 
+                payments,
+                totalCount,
                 parameters.PageNumber, 
-                parameters.PageSize, 
-                totalCount);
+                parameters.PageSize);
         }
     }
 }

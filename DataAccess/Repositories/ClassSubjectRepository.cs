@@ -26,6 +26,16 @@ namespace DataAccess.Repositories
             return await _context.ClassSubjects.FindAsync(new object?[] { id }, cancellationToken);
         }
 
+        public async Task<bool> ExistsAsync(int subjectId, int sectionId, int semesterId, int? excludedId = null, CancellationToken cancellationToken = default)
+        {
+            return await _context.ClassSubjects.AnyAsync(
+                cs => cs.SubjectId == subjectId &&
+                      cs.SectionId == sectionId &&
+                      cs.SemesterId == semesterId &&
+                      (!excludedId.HasValue || cs.Id != excludedId.Value),
+                cancellationToken);
+        }
+
         public async Task<bool> HasAssessmentsAsync(int classSubjectId, CancellationToken cancellationToken = default)
         {
             return await _context.Assessments.AnyAsync(a => a.ClassSubjectId == classSubjectId, cancellationToken);
@@ -82,10 +92,10 @@ namespace DataAccess.Repositories
                 .ToListAsync(cancellationToken);
 
             return PagedResult<ClassSubject>.Create(
-                classSubjects, 
+                classSubjects,
+                totalCount,
                 parameters.PageNumber, 
-                parameters.PageSize, 
-                totalCount);
+                parameters.PageSize);
         }
     }
 }

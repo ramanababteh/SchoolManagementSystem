@@ -10,6 +10,8 @@ namespace Core.Interfaces.Repositories
 
         Task<Payment?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
 
+        Task<decimal> GetTotalPaidAsync(int installmentId, CancellationToken cancellationToken = default);
+
         Task<PagedResult<Payment>> GetPagedAsync(PaymentQueryParameters parameters, CancellationToken cancellationToken = default);
     }
 }

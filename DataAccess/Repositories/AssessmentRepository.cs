@@ -26,6 +26,25 @@ namespace DataAccess.Repositories
             return await _context.Assessments.FindAsync(new object?[] { id }, cancellationToken);
         }
 
+
+        public async Task<decimal> GetTotalWeightAsync(int classSubjectId, int? excludedAssessmentId = null, CancellationToken cancellationToken = default)
+        {
+            IQueryable<Assessment> query = _context.Assessments.Where(a => a.ClassSubjectId == classSubjectId);
+
+            if (excludedAssessmentId.HasValue)
+            {
+                query = query.Where(a => a.Id != excludedAssessmentId.Value);
+            }
+
+            return await query.SumAsync(a => (decimal?)a.Weight, cancellationToken) ?? 0;
+        }
+
+        public async Task<bool> HasGradesAboveScoreAsync(int assessmentId, decimal maxScore, CancellationToken cancellationToken = default)
+        {
+            return await _context.Grades.AnyAsync(g => g.AssessmentId == assessmentId && g.Score > maxScore,cancellationToken);
+        }
+
+
         public async Task<bool> HasGradesAsync(int assessmentId, CancellationToken cancellationToken = default)
         {
             return await _context.Grades.AnyAsync(g => g.AssessmentId == assessmentId, cancellationToken);
@@ -72,10 +91,10 @@ namespace DataAccess.Repositories
                 .ToListAsync(cancellationToken);
 
             return PagedResult<Assessment>.Create(
-                assessments, 
+                assessments,
+                totalCount,
                 parameters.PageNumber, 
-                parameters.PageSize, 
-                totalCount);
+                parameters.PageSize);
         }
     }
 }

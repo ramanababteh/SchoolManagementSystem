@@ -23,7 +23,7 @@ namespace DataAccess.Repositories
 
         public async Task<User?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
         {
-            return await _context.Users.FindAsync(new object?[] { id }, cancellationToken);
+            return await _context.Users.Include(u => u.Employee).FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
         }
 
         public async Task<User?> GetByUsernameAsync(string username, CancellationToken cancellationToken = default)

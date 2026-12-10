@@ -26,6 +26,10 @@ namespace DataAccess.Repositories
             return await _context.Attendances.FindAsync(new object?[] { id }, cancellationToken);
         }
 
+        public async Task<bool> ExistsAsync(int enrollmentId, DateOnly attendanceDate, CancellationToken cancellationToken = default)
+        {
+            return await _context.Attendances.AnyAsync(a => a.EnrollmentId == enrollmentId && a.AttendanceDate == attendanceDate, cancellationToken);
+        }
 
         public async Task<PagedResult<Attendance>> GetPagedAsync(AttendanceQueryParameters parameters, CancellationToken cancellationToken = default)
         {
@@ -73,10 +77,10 @@ namespace DataAccess.Repositories
                 .ToListAsync(cancellationToken);
 
             return PagedResult<Attendance>.Create(
-                attendances, 
+                attendances,
+                totalCount,
                 parameters.PageNumber, 
-                parameters.PageSize, 
-                totalCount);
+                parameters.PageSize);
         }
     }
 }

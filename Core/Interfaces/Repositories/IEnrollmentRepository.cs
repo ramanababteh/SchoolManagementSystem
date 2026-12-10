@@ -10,6 +10,10 @@ namespace Core.Interfaces.Repositories
 
         Task<Enrollment?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
 
+        Task<bool> ExistsAsync(int studentId, int sectionId, CancellationToken cancellationToken = default);
+
+        Task<List<ClassSubject>> GetClassSubjectsForResultAsync(int sectionId, int enrollmentId, CancellationToken cancellationToken = default);
+
         Task<bool> HasAttendanceGradesOrInstallmentsAsync(int enrollmentId, CancellationToken cancellationToken = default);
 
         void Delete(Enrollment enrollment);

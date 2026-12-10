@@ -8,7 +8,6 @@
 
   <ItemGroup>
     <Folder Include="Common\Pagination\" />
-    <Folder Include="Interfaces\Services\" />
   </ItemGroup>
 
 </Project>

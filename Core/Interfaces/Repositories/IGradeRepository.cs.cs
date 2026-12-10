@@ -10,6 +10,8 @@ namespace Core.Interfaces.Repositories
 
         Task<Grade?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
 
+        Task<bool> ExistsAsync(int assessmentId, int enrollmentId, CancellationToken cancellationToken = default);
+
         Task<PagedResult<Grade>> GetPagedAsync(GradeQueryParameters parameters, CancellationToken cancellationToken = default);
     }
 }

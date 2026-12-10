@@ -10,6 +10,8 @@ namespace Core.Interfaces.Repositories
 
         Task<Semester?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
 
+        Task<List<Semester>> GetByAcademicYearIdAsync(int academicYearId, CancellationToken cancellationToken = default);
+
         Task<bool> HasClassSubjectsAsync(int semesterId, CancellationToken cancellationToken = default);
 
         void Delete(Semester semester);

@@ -1,5 +1,6 @@
 ﻿using Core.Common.Pagination;
 using Core.DTOs.Students;
+using Core.Enums;
 using Core.Interfaces.Repositories;
 using Core.Models;
 using DataAccess.Context;
@@ -34,6 +35,11 @@ namespace DataAccess.Repositories
         public async Task<bool> HasEnrollmentsAsync(int studentId, CancellationToken cancellationToken = default)
         {
             return await _context.Enrollments.AnyAsync(e => e.StudentId == studentId, cancellationToken);
+        }
+
+        public async Task<List<Enrollment>> GetActiveEnrollmentsAsync(int studentId, CancellationToken cancellationToken = default)
+        {
+            return await _context.Enrollments.Where(e => e.StudentId == studentId && e.Status == EnrollmentStatus.Active).ToListAsync(cancellationToken);
         }
 
         public void Delete(Student student)

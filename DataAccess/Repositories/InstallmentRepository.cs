@@ -26,6 +26,11 @@ namespace DataAccess.Repositories
             return await _context.Installments.FindAsync(new object?[] { id }, cancellationToken);
         }
 
+        public async Task<bool> ExistsAsync(int enrollmentId, int installmentNumber, CancellationToken cancellationToken = default)
+        {
+            return await _context.Installments.AnyAsync(i => i.EnrollmentId == enrollmentId && i.InstallmentNumber == installmentNumber, cancellationToken);
+        }
+
         public async Task<bool> HasPaymentsAsync(int installmentId, CancellationToken cancellationToken = default)
         {
             return await _context.Payments.AnyAsync(p => p.InstallmentId == installmentId, cancellationToken);
@@ -72,10 +77,10 @@ namespace DataAccess.Repositories
                 .ToListAsync(cancellationToken);
 
             return PagedResult<Installment>.Create(
-                installments, 
+                installments,
+                totalCount,
                 parameters.PageNumber, 
-                parameters.PageSize, 
-                totalCount);
+                parameters.PageSize);
         }
     }
 }

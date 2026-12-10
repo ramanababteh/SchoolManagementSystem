@@ -26,6 +26,16 @@ namespace DataAccess.Repositories
             return await _context.Enrollments.FindAsync(new object?[] { id }, cancellationToken);
         }
 
+        public async Task<bool> ExistsAsync(int studentId, int sectionId, CancellationToken cancellationToken = default)
+        {
+            return await _context.Enrollments.AnyAsync(e => e.StudentId == studentId && e.SectionId == sectionId, cancellationToken);
+        }
+
+        public async Task<List<ClassSubject>> GetClassSubjectsForResultAsync(int sectionId, int enrollmentId, CancellationToken cancellationToken = default)
+        {
+            return await _context.ClassSubjects.AsNoTracking().Where(cs => cs.SectionId == sectionId).Include(cs => cs.Assessments).ThenInclude(a => a.Grades.Where(g => g.EnrollmentId == enrollmentId)).ToListAsync(cancellationToken);
+        }
+
         public async Task<bool> HasAttendanceGradesOrInstallmentsAsync(int enrollmentId, CancellationToken cancellationToken = default)
         {
             return await _context.Enrollments.AnyAsync(e => e.Id == enrollmentId && (e.Attendances.Any() || e.Grades.Any() || e.Installments.Any()), cancellationToken);
@@ -82,10 +92,10 @@ namespace DataAccess.Repositories
                 .ToListAsync(cancellationToken);
 
             return PagedResult<Enrollment>.Create(
-                enrollments, 
+                enrollments,
+                totalCount,
                 parameters.PageNumber, 
-                parameters.PageSize, 
-                totalCount);
+                parameters.PageSize);
         }
     }
 }

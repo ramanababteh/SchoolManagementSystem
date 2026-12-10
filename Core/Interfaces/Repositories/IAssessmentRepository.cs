@@ -10,6 +10,11 @@ namespace Core.Interfaces.Repositories
 
         Task<Assessment?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
 
+
+        Task<decimal> GetTotalWeightAsync(int classSubjectId, int? excludedAssessmentId = null, CancellationToken cancellationToken = default);
+
+        Task<bool> HasGradesAboveScoreAsync(int assessmentId, decimal maxScore, CancellationToken cancellationToken = default);
+
         Task<bool> HasGradesAsync(int assessmentId, CancellationToken cancellationToken = default);
 
         void Delete(Assessment assessment);

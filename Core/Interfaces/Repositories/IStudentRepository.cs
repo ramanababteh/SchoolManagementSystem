@@ -14,6 +14,8 @@ namespace Core.Interfaces.Repositories
 
         Task<bool> HasEnrollmentsAsync(int studentId, CancellationToken cancellationToken = default);
 
+        Task<List<Enrollment>> GetActiveEnrollmentsAsync(int studentId, CancellationToken cancellationToken = default);
+
         void Delete(Student student);
 
         Task<PagedResult<Student>> GetPagedAsync(StudentQueryParameters parameters, CancellationToken cancellationToken = default);

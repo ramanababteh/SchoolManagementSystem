@@ -1,5 +1,6 @@
 ﻿using Core.Common.Pagination;
 using Core.DTOs.Sections;
+using Core.Enums;
 using Core.Interfaces.Repositories;
 using Core.Models;
 using DataAccess.Context;
@@ -26,9 +27,24 @@ namespace DataAccess.Repositories
             return await _context.Sections.FindAsync(new object?[] { id }, cancellationToken);
         }
 
+        public async Task<bool> ExistsAsync(int academicYearId, int gradeLevel, string name, int? excludedSectionId = null, CancellationToken cancellationToken = default)
+        {
+            return await _context.Sections.AnyAsync(
+                s => s.AcademicYearId == academicYearId &&
+                     s.GradeLevel == gradeLevel &&
+                     s.Name == name &&
+                     (!excludedSectionId.HasValue || s.Id != excludedSectionId.Value),
+                cancellationToken);
+        }
+
         public async Task<bool> HasEnrollmentsOrClassSubjectsAsync(int sectionId, CancellationToken cancellationToken = default)
         {
             return await _context.Sections.AnyAsync(s => s.Id == sectionId && (s.Enrollments.Any() || s.ClassSubjects.Any()), cancellationToken);
+        }
+
+        public async Task<int> GetActiveEnrollmentCountAsync(int sectionId, CancellationToken cancellationToken = default)
+        {
+            return await _context.Enrollments.CountAsync(e => e.SectionId == sectionId && e.Status == EnrollmentStatus.Active, cancellationToken);
         }
 
         public void Delete(Section section)
@@ -72,10 +88,10 @@ namespace DataAccess.Repositories
                 .ToListAsync(cancellationToken);
 
             return PagedResult<Section>.Create(
-                sections, 
+                sections,
+                totalCount,
                 parameters.PageNumber, 
-                parameters.PageSize, 
-                totalCount);
+                parameters.PageSize);
         }
     }
 }

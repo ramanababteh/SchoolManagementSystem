@@ -1,5 +1,6 @@
 using API.Middleware;
 using DataAccess;
+using Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json.Serialization;
 
@@ -29,6 +30,8 @@ builder.Services
     });
 
 builder.Services.AddDataAccess(builder.Configuration);
+
+builder.Services.AddInfrastructure();
 
 builder.Services.AddOpenApi();
 

@@ -26,6 +26,13 @@ namespace DataAccess.Repositories
             return await _context.Grades.FindAsync(new object?[] { id }, cancellationToken);
         }
 
+
+        public async Task<bool> ExistsAsync(int assessmentId, int enrollmentId, CancellationToken cancellationToken = default)
+        {
+            return await _context.Grades.AnyAsync(g => g.AssessmentId == assessmentId && g.EnrollmentId == enrollmentId, cancellationToken);
+        }
+
+
         public async Task<PagedResult<Grade>> GetPagedAsync(GradeQueryParameters parameters, CancellationToken cancellationToken = default)
         {
             IQueryable<Grade> query = _context.Grades.AsNoTracking();
@@ -62,10 +69,10 @@ namespace DataAccess.Repositories
                 .ToListAsync(cancellationToken);
 
             return PagedResult<Grade>.Create(
-                grades, 
+                grades,
+                totalCount,
                 parameters.PageNumber, 
-                parameters.PageSize, 
-                totalCount);
+                parameters.PageSize);
         }
     }
 }

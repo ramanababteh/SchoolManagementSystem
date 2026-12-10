@@ -26,6 +26,11 @@ namespace DataAccess.Repositories
             return await _context.Semesters.FindAsync(new object?[] { id }, cancellationToken);
         }
 
+        public async Task<List<Semester>> GetByAcademicYearIdAsync(int academicYearId, CancellationToken cancellationToken = default)
+        {
+            return await _context.Semesters.Where(s => s.AcademicYearId == academicYearId).ToListAsync(cancellationToken);
+        }
+
         public async Task<bool> HasClassSubjectsAsync(int semesterId, CancellationToken cancellationToken = default)
         {
             return await _context.ClassSubjects.AnyAsync(cs => cs.SemesterId == semesterId, cancellationToken);
