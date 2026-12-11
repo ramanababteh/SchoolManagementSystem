@@ -1,6 +1,7 @@
 using API.Extensions;
 using API.Middleware;
 using DataAccess;
+using DataAccess.Seed;
 using Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json.Serialization;
@@ -42,7 +43,22 @@ var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
+    await using var scope = app.Services.CreateAsyncScope();
+    var dbInitializer = scope.ServiceProvider.GetRequiredService<DbInitializer>();
+    await dbInitializer.InitializeAsync();
+}
+
+if (app.Environment.IsDevelopment())
+{
     app.MapOpenApi();
+
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint(
+            "/openapi/v1.json",
+            "School Management System API v1"
+        );
+    });
 }
 
 app.UseMiddleware<RequestLoggingMiddleware>();
