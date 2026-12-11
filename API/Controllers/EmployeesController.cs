@@ -1,12 +1,15 @@
 ﻿using Core.Common.Pagination;
 using Core.DTOs.Employees;
+using Core.Enums;
 using Core.Interfaces.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = nameof(UserRole.Admin))]
     public class EmployeesController : ControllerBase
     {
         private readonly IEmployeeService _employeeService;

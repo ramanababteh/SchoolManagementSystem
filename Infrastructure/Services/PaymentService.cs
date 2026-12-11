@@ -18,7 +18,6 @@ namespace Infrastructure.Services
             _unitOfWork = unitOfWork;
         }
 
-        // TODO: Initially, until we add authentication & authorization, employee identity is passed as input.
         public async Task<PaymentDto> CreateAsync(CreatePaymentDto dto, int receivedByEmployeeId, CancellationToken cancellationToken = default)
         {
             Installment? installment = await _unitOfWork.Installments.GetByIdAsync(dto.InstallmentId, cancellationToken);

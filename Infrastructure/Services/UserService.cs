@@ -3,10 +3,9 @@ using Core.Common.Pagination;
 using Core.DTOs.Users;
 using Core.Interfaces.Repositories;
 using Core.Interfaces.Services;
-using Microsoft.AspNetCore.Identity;
 using Core.Models;
 using Infrastructure.Mapping;
-
+using Microsoft.AspNetCore.Identity;
 
 namespace Infrastructure.Services
 {
@@ -61,7 +60,7 @@ namespace Infrastructure.Services
                 EmployeeId = dto.EmployeeId,
                 UserName = dto.UserName,
                 Email = dto.Email,
-                Role = dto.Role,
+                Role = employee.Position.ToUserRole(),
                 IsActive = true
             };
 
@@ -120,7 +119,6 @@ namespace Infrastructure.Services
 
             user.UserName = dto.UserName;
             user.Email = dto.Email;
-            user.Role = dto.Role;
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 

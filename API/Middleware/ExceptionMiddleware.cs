@@ -38,7 +38,13 @@ namespace API.Middleware
                 string title;
                 string detail;
 
-                if (exception is NotFoundException)
+                if (exception is UnauthorizedException)
+                {
+                    statusCode = StatusCodes.Status401Unauthorized;
+                    title = "Unauthorized";
+                    detail = "Invalid username or password.";
+                }
+                else if(exception is NotFoundException)
                 {
                     statusCode = StatusCodes.Status404NotFound;
                     title = "Not Found";

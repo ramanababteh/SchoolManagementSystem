@@ -20,6 +20,11 @@ namespace Infrastructure.Services
 
         public async Task<SemesterDto> CreateAsync(CreateSemesterDto dto, CancellationToken cancellationToken = default)
         {
+            if (dto.StartDate == null || dto.EndDate == null)
+            {
+                throw new BadRequestException("Semester start and end dates are required.");
+            }
+
             if (dto.StartDate.Value > dto.EndDate.Value)
             {
                 throw new BadRequestException("Semester start date cannot be after its end date.");

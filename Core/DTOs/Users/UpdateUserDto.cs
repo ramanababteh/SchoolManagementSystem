@@ -1,5 +1,4 @@
-﻿using Core.Enums;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Core.DTOs.Users
 {
@@ -13,8 +12,5 @@ namespace Core.DTOs.Users
         [EmailAddress]
         [StringLength(256)]
         public string Email { get; set; } = string.Empty;
-
-        [EnumDataType(typeof(UserRole))]
-        public UserRole Role { get; set; }
     }
 }

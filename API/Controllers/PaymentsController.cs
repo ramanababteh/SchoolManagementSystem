@@ -1,12 +1,17 @@
-﻿using Core.Common.Pagination;
+﻿using API.Extensions;
+using Core.Common.Pagination;
 using Core.DTOs.Payments;
+using Core.Enums;
 using Core.Interfaces.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = nameof(UserRole.Accountant))]
+
     public class PaymentsController : ControllerBase
     {
         private readonly IPaymentService _paymentService;
@@ -17,8 +22,10 @@ namespace API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<PaymentDto>> Create(CreatePaymentDto dto, [FromQuery] int receivedByEmployeeId, CancellationToken cancellationToken)
+        public async Task<ActionResult<PaymentDto>> Create(CreatePaymentDto dto, CancellationToken cancellationToken)
         {
+            int receivedByEmployeeId = User.GetEmployeeId();
+
             PaymentDto payment = await _paymentService.CreateAsync(dto, receivedByEmployeeId, cancellationToken);
 
             return CreatedAtAction(nameof(GetById), new { id = payment.Id }, payment);

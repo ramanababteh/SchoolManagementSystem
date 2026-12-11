@@ -1,14 +1,16 @@
 ﻿using Core.Interfaces.Services;
 using Core.Models;
+using Infrastructure.Authentication;
 using Infrastructure.Services;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Infrastructure
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddInfrastructure(this IServiceCollection services)
+        public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddScoped<IEmployeeService, EmployeeService>();
             services.AddScoped<IUserService, UserService>();
@@ -28,7 +30,37 @@ namespace Infrastructure
 
             services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
+            services.AddScoped<IJwtService, JwtService>();
+            services.AddScoped<IAuthService, AuthService>();
+
+            services.AddOptions<JwtSettings>()
+                .Bind(configuration.GetSection("Jwt"))
+                .Validate(settings =>
+                    !string.IsNullOrWhiteSpace(settings.Issuer) &&
+                    !string.IsNullOrWhiteSpace(settings.Audience) &&
+                    IsValidSecretKey(settings.SecretKey) &&
+                    settings.AccessTokenExpirationMinutes > 0,
+                    "JWT settings are invalid.")
+                .ValidateOnStart();
+
             return services;
+        }
+
+        private static bool IsValidSecretKey(string secretKey)
+        {
+            if (string.IsNullOrWhiteSpace(secretKey))
+            {
+                return false;
+            }
+
+            try
+            {
+                return Convert.FromBase64String(secretKey).Length >= 64;
+            }
+            catch (FormatException)
+            {
+                return false;
+            }
         }
     }
 }

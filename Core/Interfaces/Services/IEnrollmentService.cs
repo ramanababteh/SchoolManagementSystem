@@ -13,7 +13,6 @@ namespace Core.Interfaces.Services
 
         Task<EnrollmentDto> CalculateFinalResultAsync(int id, CancellationToken cancellationToken = default);
 
-        // TODO: Initially, until we add authentication & authorization, employee identity is passed as input.
         Task<EnrollmentDto> ApproveFinalResultAsync(int id, int approvedByEmployeeId, CancellationToken cancellationToken = default);
 
         Task DeleteAsync(int id, CancellationToken cancellationToken = default);

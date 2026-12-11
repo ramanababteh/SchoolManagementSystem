@@ -40,6 +40,7 @@ namespace Infrastructure.Services
             }
 
             Installment installment = dto.ToEntity();
+            installment.Status = InstallmentStatus.Pending;
 
             _unitOfWork.Installments.Add(installment);
             await _unitOfWork.SaveChangesAsync(cancellationToken);

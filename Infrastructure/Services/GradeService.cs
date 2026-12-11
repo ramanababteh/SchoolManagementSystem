@@ -18,7 +18,6 @@ namespace Infrastructure.Services
             _unitOfWork = unitOfWork;
         }
 
-        // TODO: Initially, until we add authentication & authorization, employee identity is passed as input.
         public async Task<GradeDto> CreateAsync(CreateGradeDto dto, int enteredByEmployeeId, CancellationToken cancellationToken = default)
         {
             Assessment? assessment = await _unitOfWork.Assessments.GetByIdAsync(dto.AssessmentId, cancellationToken);
@@ -106,7 +105,6 @@ namespace Infrastructure.Services
             return PagedResult<GradeDto>.Create(grades, result.TotalCount, parameters.PageNumber, parameters.PageSize);
         }
 
-        // TODO: Initially, until we add authentication & authorization, employee identity is passed as input.
         public async Task<GradeDto> UpdateAsync(int id, UpdateGradeDto dto, int enteredByEmployeeId, CancellationToken cancellationToken = default)
         {
             Grade? grade = await _unitOfWork.Grades.GetByIdAsync(id, cancellationToken);

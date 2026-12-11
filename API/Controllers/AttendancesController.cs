@@ -1,13 +1,16 @@
-﻿using Core.Common.Pagination;
+﻿using API.Extensions;
+using Core.Common.Pagination;
 using Core.DTOs.Attendance;
+using Core.Enums;
 using Core.Interfaces.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.ComponentModel.DataAnnotations;
 
 namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class AttendancesController : ControllerBase
     {
         private readonly IAttendanceService _attendanceService;
@@ -18,14 +21,18 @@ namespace API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<AttendanceDto>> Create(CreateAttendanceDto dto, [FromQuery, Range(1, int.MaxValue)] int recordedByEmployeeId, CancellationToken cancellationToken)
+        [Authorize(Roles = nameof(UserRole.Teacher))]
+        public async Task<ActionResult<AttendanceDto>> Create(CreateAttendanceDto dto, CancellationToken cancellationToken)
         {
+            int recordedByEmployeeId = User.GetEmployeeId();
+
             AttendanceDto attendance = await _attendanceService.CreateAsync(dto, recordedByEmployeeId, cancellationToken);
 
             return CreatedAtAction(nameof(GetById), new { id = attendance.Id }, attendance);
         }
 
         [HttpGet("{id:int}")]
+        [Authorize(Roles = nameof(UserRole.Admin) + "," + nameof(UserRole.Teacher))]
         public async Task<ActionResult<AttendanceDto>> GetById(int id, CancellationToken cancellationToken)
         {
             AttendanceDto attendance = await _attendanceService.GetByIdAsync(id, cancellationToken);
@@ -34,6 +41,7 @@ namespace API.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = nameof(UserRole.Admin) + "," + nameof(UserRole.Teacher))]
         public async Task<ActionResult<PagedResult<AttendanceDto>>> GetPaged([FromQuery] AttendanceQueryParameters parameters, CancellationToken cancellationToken)
         {
             PagedResult<AttendanceDto> attendances = await _attendanceService.GetPagedAsync(parameters, cancellationToken);

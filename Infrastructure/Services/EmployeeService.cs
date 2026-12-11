@@ -69,6 +69,11 @@ namespace Infrastructure.Services
 
             employee.UpdateEntity(dto);
 
+            if (employee.User != null)
+            {
+                employee.User.Role = employee.Position.ToUserRole();
+            }
+
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return employee.ToDto();

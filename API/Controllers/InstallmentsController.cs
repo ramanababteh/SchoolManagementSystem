@@ -1,12 +1,15 @@
 ﻿using Core.Common.Pagination;
 using Core.DTOs.Installments;
+using Core.Enums;
 using Core.Interfaces.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = nameof(UserRole.Accountant))]
     public class InstallmentsController : ControllerBase
     {
         private readonly IInstallmentService _installmentService;

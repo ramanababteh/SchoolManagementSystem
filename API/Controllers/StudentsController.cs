@@ -1,12 +1,15 @@
 ﻿using Core.Common.Pagination;
 using Core.DTOs.Students;
+using Core.Enums;
 using Core.Interfaces.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = nameof(UserRole.Admin))]
     public class StudentsController : ControllerBase
     {
         private readonly IStudentService _studentService;

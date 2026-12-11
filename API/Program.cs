@@ -1,3 +1,4 @@
+using API.Extensions;
 using API.Middleware;
 using DataAccess;
 using Infrastructure;
@@ -31,7 +32,9 @@ builder.Services
 
 builder.Services.AddDataAccess(builder.Configuration);
 
-builder.Services.AddInfrastructure();
+builder.Services.AddInfrastructure(builder.Configuration);
+
+builder.Services.AddJwtAuthentication(builder.Configuration);
 
 builder.Services.AddOpenApi();
 
@@ -42,9 +45,13 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+app.UseMiddleware<RequestLoggingMiddleware>();
+
 app.UseMiddleware<ExceptionMiddleware>();
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

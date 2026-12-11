@@ -108,7 +108,6 @@ namespace Infrastructure.Services
             return enrollment.ToDto();
         }
 
-        // TODO: Initially, until we add authentication & authorization, employee identity is passed as input.
         public async Task<EnrollmentDto> ApproveFinalResultAsync(int id, int approvedByEmployeeId, CancellationToken cancellationToken = default)
         {
             Enrollment? enrollment = await _unitOfWork.Enrollments.GetByIdAsync(id, cancellationToken);

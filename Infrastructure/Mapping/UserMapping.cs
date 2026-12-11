@@ -13,7 +13,6 @@ namespace Infrastructure.Mapping
                 UserName = dto.UserName,
                 Email = dto.Email,
                 PasswordHash = passwordHash,
-                Role = dto.Role
             };
         }
 
@@ -21,7 +20,6 @@ namespace Infrastructure.Mapping
         {
             user.UserName = dto.UserName;
             user.Email = dto.Email;
-            user.Role = dto.Role;
         }
 
         public static UserDto ToDto(this User user)

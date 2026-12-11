@@ -1,5 +1,4 @@
-﻿using Core.Enums;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Core.DTOs.Users
 {
@@ -20,8 +19,5 @@ namespace Core.DTOs.Users
         [Required]
         [StringLength(128, MinimumLength = 15)]
         public string Password { get; set; } = string.Empty;
-
-        [EnumDataType(typeof(UserRole))]
-        public UserRole Role { get; set; }
     }
 }

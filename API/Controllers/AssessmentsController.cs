@@ -1,12 +1,15 @@
 ﻿using Core.Common.Pagination;
 using Core.DTOs.Assessments;
+using Core.Enums;
 using Core.Interfaces.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class AssessmentsController : ControllerBase
     {
         private readonly IAssessmentService _assessmentService;
@@ -17,6 +20,7 @@ namespace API.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = nameof(UserRole.Teacher))]
         public async Task<ActionResult<AssessmentDto>> Create(CreateAssessmentDto dto, CancellationToken cancellationToken)
         {
             AssessmentDto assessment = await _assessmentService.CreateAsync(dto, cancellationToken);
@@ -25,6 +29,7 @@ namespace API.Controllers
         }
 
         [HttpGet("{id:int}")]
+        [Authorize(Roles = nameof(UserRole.Admin) + "," + nameof(UserRole.Teacher))]
         public async Task<ActionResult<AssessmentDto>> GetById(int id, CancellationToken cancellationToken)
         {
             AssessmentDto assessment = await _assessmentService.GetByIdAsync(id, cancellationToken);
@@ -33,6 +38,7 @@ namespace API.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = nameof(UserRole.Admin) + "," + nameof(UserRole.Teacher))]
         public async Task<ActionResult<PagedResult<AssessmentDto>>> GetPaged([FromQuery] AssessmentQueryParameters parameters, CancellationToken cancellationToken)
         {
             PagedResult<AssessmentDto> assessments = await _assessmentService.GetPagedAsync(parameters, cancellationToken);
@@ -41,6 +47,7 @@ namespace API.Controllers
         }
 
         [HttpPut("{id:int}")]
+        [Authorize(Roles = nameof(UserRole.Teacher))]
         public async Task<ActionResult<AssessmentDto>> Update(int id, UpdateAssessmentDto dto, CancellationToken cancellationToken)
         {
             AssessmentDto assessment = await _assessmentService.UpdateAsync(id, dto, cancellationToken);
@@ -49,6 +56,7 @@ namespace API.Controllers
         }
 
         [HttpDelete("{id:int}")]
+        [Authorize(Roles = nameof(UserRole.Teacher))]
         public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
         {
             await _assessmentService.DeleteAsync(id, cancellationToken);

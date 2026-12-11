@@ -1,12 +1,16 @@
-﻿using Core.Common.Pagination;
+﻿using API.Extensions;
+using Core.Common.Pagination;
 using Core.DTOs.Enrollments;
+using Core.Enums;
 using Core.Interfaces.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = nameof(UserRole.Admin))]
     public class EnrollmentsController : ControllerBase
     {
         private readonly IEnrollmentService _enrollmentService;
@@ -49,8 +53,10 @@ namespace API.Controllers
         }
 
         [HttpPatch("{id:int}/approve-final-result")]
-        public async Task<ActionResult<EnrollmentDto>> ApproveFinalResult(int id, [FromQuery] int approvedByEmployeeId, CancellationToken cancellationToken)
+        public async Task<ActionResult<EnrollmentDto>> ApproveFinalResult(int id, CancellationToken cancellationToken)
         {
+            int approvedByEmployeeId = User.GetEmployeeId();
+
             EnrollmentDto enrollment = await _enrollmentService.ApproveFinalResultAsync(id, approvedByEmployeeId, cancellationToken);
 
             return Ok(enrollment);
