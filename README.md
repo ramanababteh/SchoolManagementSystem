@@ -342,3 +342,9 @@ The application applies validation and error-handling mechanisms across the API:
 ## Project Status
 
 This project is developed as a backend School Management System, demonstrating layered application design, REST API development, database modeling, authentication, authorization, and business logic implementation using the .NET ecosystem.
+
+---
+
+## Project Documentation
+
+- [Project Presentation (PDF)](docs/SchoolManagementSystem-Presentation.pdf)

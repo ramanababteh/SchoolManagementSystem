@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/docs/">
+    <File Path="../../../Users/rnaba/Downloads/School Management System - Local.postman_environment.json" />
+    <File Path="../../../Users/rnaba/Downloads/School Management System API.postman_collection.json" />
+    <File Path="../../../Users/rnaba/Downloads/School_Management_System_Presentation.pdf" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".gitignore" />
     <File Path="README.md" />
